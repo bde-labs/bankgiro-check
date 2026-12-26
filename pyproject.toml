@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bankgiro-check"
+version = "0.1.0"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+description = "Check one saved Bankgiro number: 7 or 8 digits and modulus 10 from the right."
+keywords = ["bankgiro", "modulus-10", "check-digit", "payment", "sweden", "account"]
+dependencies = []
+
+[project.scripts]
+bankgiro-check = "bankgiro_check.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/bankgiro-check"
+Repository = "https://github.com/bde-labs/bankgiro-check"
+Issues = "https://github.com/bde-labs/bankgiro-check/issues"
+
+[tool.setuptools]
+packages = ["bankgiro_check"]
