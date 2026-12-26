@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")"
+if find . -type l -print -quit | grep -q .; then
+    printf 'Symlinks are not allowed.\n' >&2
+    exit 1
+fi
+check_bytecode() {
+    if find . \( -name __pycache__ -o -name '*.pyc' \) -print -quit | grep -q .; then
+        printf 'Python bytecode is not allowed.\n' >&2
+        exit 1
+    fi
+}
+check_bytecode
+python3 -B -m unittest discover -s tests -v
+check_bytecode
